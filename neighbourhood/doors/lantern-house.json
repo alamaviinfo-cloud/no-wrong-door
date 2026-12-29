@@ -1,0 +1,52 @@
+{
+  "slug": "lantern-house",
+  "network": "lantern_house",
+  "agent": "lantern_house_door",
+  "guide": "lantern_house_guide",
+  "name": "Lantern House",
+  "code": "LH",
+  "color": "#2747b8",
+  "colorDark": "#1c348c",
+  "about": "We are a family support charity. Our workers visit families at home and help them through a hard month.",
+  "agentOffers": "visits from a family worker, school supplies and food parcels",
+  "phone": "555-0112",
+  "address": "4 Lantern Lane, Old Quay",
+  "hours": "Monday to Friday, 9:00 to 17:00",
+  "services": [
+    {
+      "need": "family_visit",
+      "what": "A family worker comes to your home, listens, and makes a plan with you.",
+      "areas": ["old_quay", "mill_row", "northfield", "station_side"],
+      "days": ["Mon", "Wed", "Fri"],
+      "weekly": 9,
+      "taken": [9, 6, 2],
+      "bring": "Nothing. We come to you."
+    },
+    {
+      "need": "school_kit",
+      "what": "A school bag with notebooks, pens and a lunch box for each child at school.",
+      "areas": ["old_quay", "mill_row", "northfield", "station_side"],
+      "days": ["Wed"],
+      "weekly": 20,
+      "taken": [20, 8, 0],
+      "bring": "The age of each child."
+    },
+    {
+      "need": "food_parcel",
+      "what": "Dry food for one week, packed for the size of your household.",
+      "areas": ["old_quay", "mill_row", "northfield", "station_side"],
+      "days": ["Tue"],
+      "weekly": 12,
+      "taken": [12, 12, 12, 5],
+      "bring": "A bag you can carry."
+    }
+  ],
+  "rules": {
+    "Who can ask": "Any family living in Alder Bay. You do not need to be sent by anyone.",
+    "Papers": "We do not ask for identity papers or proof of income.",
+    "Immigration status": "We do not ask about it, and we do not pass anything to other offices.",
+    "Languages": "Family workers speak English, Turkish and Arabic. For other languages we book an interpreter by phone.",
+    "What happens next": "A family worker phones you within one working day to agree a time.",
+    "If something goes wrong": "Call 555-0112 and ask for the family support lead."
+  }
+}

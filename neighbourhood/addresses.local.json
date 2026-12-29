@@ -1,0 +1,5 @@
+{
+  "lantern-house": "http://127.0.0.1:8080",
+  "rivergate-food-bank": "http://localhost:8081",
+  "millbrook-warm-homes": "http://[::1]:8082"
+}

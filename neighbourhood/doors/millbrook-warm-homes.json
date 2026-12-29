@@ -1,0 +1,51 @@
+{
+  "slug": "millbrook-warm-homes",
+  "network": "millbrook_warm_homes",
+  "agent": "millbrook_door",
+  "guide": "millbrook_guide",
+  "name": "Millbrook Warm Homes",
+  "code": "MW",
+  "color": "#a8322a",
+  "colorDark": "#7d211b",
+  "about": "We keep homes and people warm in winter, with bedding, coats and help when a heating bill cannot wait.",
+  "agentOffers": "blankets and bedding, winter coats and shoes, and help with heating bills",
+  "phone": "555-0133",
+  "address": "2 Kiln Street, Northfield",
+  "hours": "Monday to Saturday, 9:00 to 16:00",
+  "services": [
+    {
+      "need": "warm_bedding",
+      "what": "A warm blanket, sheet and pillow for each person at home.",
+      "areas": ["old_quay", "mill_row", "northfield", "station_side"],
+      "days": ["Mon", "Wed", "Fri", "Sat"],
+      "weekly": 30,
+      "taken": [24, 11, 0],
+      "bring": "How many beds you have."
+    },
+    {
+      "need": "winter_clothes",
+      "what": "A winter coat and shoes for each child, and for adults when we have the size.",
+      "areas": ["mill_row", "northfield"],
+      "days": ["Wed", "Sat"],
+      "weekly": 16,
+      "taken": [16, 9, 1],
+      "bring": "Coat and shoe sizes."
+    },
+    {
+      "need": "heating_help",
+      "what": "We pay part of one heating bill each winter, directly to the supplier.",
+      "areas": ["old_quay", "mill_row", "northfield", "station_side"],
+      "days": ["Mon", "Thu"],
+      "weekly": 6,
+      "taken": [6, 6, 3],
+      "bring": "Your latest heating bill."
+    }
+  ],
+  "rules": {
+    "Who can ask": "Anyone in Alder Bay whose home is cold. Coats are for Mill Row and Northfield, where we have a rail.",
+    "Papers": "For a heating bill we need to see the bill. For anything else, no papers.",
+    "Home delivery": "We bring bedding to your door if you cannot carry it.",
+    "What happens next": "We phone you the same day if you ask before 15:00.",
+    "If something goes wrong": "Call 555-0133 and ask for the warm homes coordinator."
+  }
+}

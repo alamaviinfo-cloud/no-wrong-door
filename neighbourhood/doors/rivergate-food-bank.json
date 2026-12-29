@@ -1,0 +1,54 @@
+{
+  "slug": "rivergate-food-bank",
+  "network": "rivergate_food_bank",
+  "agent": "rivergate_door",
+  "guide": "rivergate_guide",
+  "name": "Rivergate Food Bank",
+  "code": "RG",
+  "color": "#1c6b4a",
+  "colorDark": "#124d34",
+  "about": "We are the food bank by the river. We pack food parcels, look after babies' basics and cook a hot meal every day.",
+  "agentOffers": "food parcels, nappies and baby milk, and hot meals",
+  "phone": "555-0126",
+  "address": "19 Rivergate, Mill Row",
+  "hours": "Every day, 10:00 to 18:00",
+  "services": [
+    {
+      "need": "food_parcel",
+      "what": "Fresh and dry food for one week, packed for the size of your household.",
+      "areas": ["old_quay", "mill_row", "station_side"],
+      "days": ["Tue", "Thu", "Sat"],
+      "weekly": 45,
+      "taken": [38, 21, 4],
+      "bring": "A trolley or two strong bags."
+    },
+    {
+      "need": "baby_supplies",
+      "what": "Nappies in your baby's size, wipes and first milk.",
+      "areas": ["old_quay", "mill_row", "northfield", "station_side"],
+      "days": ["Tue", "Thu", "Sat"],
+      "weekly": 18,
+      "taken": [13, 6, 0],
+      "needsBaby": true,
+      "bring": "Your baby's nappy size and the name of the milk you use."
+    },
+    {
+      "need": "hot_meal",
+      "what": "A cooked meal at our long table, or in a box to take home.",
+      "areas": ["old_quay", "mill_row", "northfield", "station_side"],
+      "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "sameDayUntil": 17,
+      "weekly": 420,
+      "taken": [260, 120, 0],
+      "bring": "Nothing. Meals are from 17:00 to 18:00."
+    }
+  ],
+  "rules": {
+    "Who can ask": "Anyone living in Old Quay, Mill Row or Station Side. Hot meals and baby basics are for the whole town.",
+    "Papers": "We do not ask for papers. We ask how many people you cook for.",
+    "How often": "One food parcel a week for each household.",
+    "Food rules": "Tell us about halal, vegetarian or allergy needs when we call. We pack for it.",
+    "What happens next": "We phone you the day before to confirm the time.",
+    "If something goes wrong": "Call 555-0126 or ask for the shift lead at the counter."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "no-wrong-door",
+  "version": "0.1.0",
+  "description": "Turns one JSON file per charity into agentic websites that hand a family over to each other.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs local",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/door.test.mjs tests/network.test.mjs",
+    "test:browser": "node tests/handover.browser.mjs"
+  },
+  "devDependencies": { "puppeteer-core": "^24.0.0" }
+}

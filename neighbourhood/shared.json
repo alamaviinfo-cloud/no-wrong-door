@@ -1,0 +1,26 @@
+{
+  "town": "Alder Bay",
+  "emergency": "If someone is in danger right now, call the emergency number of your country first.",
+  "areas": {
+    "old_quay": "Old Quay",
+    "mill_row": "Mill Row",
+    "northfield": "Northfield",
+    "station_side": "Station Side"
+  },
+  "needs": {
+    "food_parcel": "Food parcel",
+    "baby_supplies": "Nappies and baby milk",
+    "hot_meal": "Hot meal",
+    "school_kit": "School bag and supplies",
+    "family_visit": "Visit from a family worker",
+    "heating_help": "Help with a heating bill",
+    "warm_bedding": "Blankets and bedding",
+    "winter_clothes": "Winter coats and shoes",
+    "housing": "Somewhere to stay",
+    "legal_advice": "Legal advice"
+  },
+  "signposts": {
+    "housing": "Alder Bay town hall, housing desk: 555-0140, weekdays 9:00 to 16:00",
+    "legal_advice": "Alder Bay Law Clinic: 555-0171, Thursdays 13:00 to 17:00"
+  }
+}

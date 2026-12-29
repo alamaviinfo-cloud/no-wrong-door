@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{name}} · No Wrong Door, {{town}}</title>
+  <meta name="description" content="{{about}}">
+  <meta name="theme-color" content="{{color}}">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body style="--own: {{color}}; --own-dark: {{colorDark}}">
+  <a class="skip" href="#ask">Skip to the question</a>
+  <header class="top">
+    <div class="wrap">
+      <p class="brand"><img src="favicon.svg" alt="" width="28" height="36"> {{name}}</p>
+      <p class="top-contact"><a href="tel:{{phoneLink}}">{{phone}}</a> <span>{{hours}}</span></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h1><span>Ask at any door.</span> <span>You will not be sent away.</span></h1>
+        <p class="lead">{{about}} When we cannot help in time, we show you which neighbour can, and on which day.</p>
+      </div>
+      <div class="intro-street" id="intro-street" aria-hidden="true"></div>
+    </section>
+
+    <section id="ask" aria-labelledby="ask-heading">
+      <h2 id="ask-heading">What do you need?</h2>
+      <form id="ask-form" novalidate>
+        <fieldset class="needs">
+          <legend>Choose everything that fits</legend>
+          <div class="need-list">{{needOptions}}</div>
+          <p class="error" data-error="need" hidden></p>
+        </fieldset>
+        <div class="situation">
+          <p>
+            <label for="area">Where you live</label>
+            <select id="area" name="area"><option value="">Choose…</option>{{areaOptions}}</select>
+            <span class="error" data-error="area" hidden></span>
+          </p>
+          <p>
+            <label for="people">People at home</label>
+            <input id="people" name="people" type="number" inputmode="numeric" min="1" max="15" value="4">
+            <span class="error" data-error="people" hidden></span>
+          </p>
+          <p>
+            <label for="babies">Babies under 2</label>
+            <input id="babies" name="babies" type="number" inputmode="numeric" min="0" max="4" value="0">
+            <span class="error" data-error="babies" hidden></span>
+          </p>
+          <p>
+            <label for="urgency">How soon</label>
+            <select id="urgency" name="urgency">{{urgencyOptions}}</select>
+            <span class="error" data-error="urgency" hidden></span>
+          </p>
+          <button type="submit">See which doors can help</button>
+        </div>
+        <p class="quiet">No name needed. Your neighbours' lists are read here in your browser, so they are not told what you asked.
+          Prefer to say it in your own words, in any language? <a href="#assistant">Tell the assistant</a>.</p>
+      </form>
+    </section>
+
+    <section id="doors" aria-labelledby="doors-heading" hidden>
+      <h2 id="doors-heading" tabindex="-1">Three doors in {{town}}</h2>
+      <div id="street" aria-live="polite"></div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading" hidden>
+      <h2 id="contact-heading">Who should we call?</h2>
+      <p id="contact-what"></p>
+      <form id="contact-form" novalidate>
+        <p>
+          <label for="name">What we may call you</label>
+          <input id="name" name="name" type="text" autocomplete="given-name" maxlength="80">
+          <span class="error" data-error="name" hidden></span>
+        </p>
+        <p>
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+          <span class="error" data-error="phone" hidden></span>
+        </p>
+        <p class="consent">
+          <label><input name="consent" type="checkbox"> {{name}} may keep my name and number to arrange this help.</label>
+          <span class="error" data-error="consent" hidden></span>
+        </p>
+        <p class="error" data-error="send" hidden></p>
+        <p class="actions">
+          <button type="submit">Send my request</button>
+          <button type="button" class="plain" id="contact-cancel">Not now</button>
+        </p>
+        <p class="quiet">{{inboxNote}} The assistant cannot see what you type here.</p>
+      </form>
+    </section>
+
+    <section id="handoffs" aria-labelledby="handoffs-heading" hidden>
+      <h2 id="handoffs-heading" tabindex="-1">Your requests</h2>
+      <p>Write the codes down or take a photo. This list goes away when you close this tab.</p>
+      <ul id="handoffs-list"></ul>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Say it in your own words</h2>
+      <p>Write in any language. The assistant checks our days first. If we cannot help in time, it asks a neighbour's assistant, after you agree.</p>
+      <p class="assistant-note">Please leave out names and phone numbers. Your messages and this page's data go to the AI provider you choose in the settings below, on your own key.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, it could not load. The question at the top still works.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="services-heading">
+      <h2 id="services-heading">What {{name}} does</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="services-heading">
+        <table>
+          <thead><tr><th scope="col">Help</th><th scope="col">What you get</th><th scope="col">Where</th><th scope="col">Next free place</th></tr></thead>
+          <tbody id="services-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="rules-heading">
+      <h2 id="rules-heading">Before you come</h2>
+      <dl class="rules">{{rules}}</dl>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>{{emergency}}</p>
+      <p>{{address}} · {{phone}} · {{hours}}</p>
+      <p><b>This is a demonstration.</b> {{town}}, its charities, phone numbers and places are invented. Built for the Open Agentic Web Challenge on the ideas of <a href="https://github.com/alamaviinfo-cloud/echodesk-open">EchoDesk Open</a>, the open-source case system for small charities.</p>
+    </div>
+  </footer>
+</body>
+</html>
