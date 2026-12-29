@@ -98,4 +98,4 @@ To hear a real model, run `node tests/model-relay.mjs`, paste a key there, and i
 - The network's instructions tell the assistant to leave names out of a request to a neighbour. The software does not filter them, so the visitor sees the first 140 characters on the card.
 - A neighbour's assistant runs on the visitor's key and adds to its cost.
 
-MIT licensed. Built on the browser runtime and templates of the Open Agentic Web project (Apache 2.0).
+MIT licensed. Built on the browser runtime and templates of the Open Agentic Web project (Apache 2.0): see [THIRD_PARTY.md](THIRD_PARTY.md).
